@@ -487,3 +487,4 @@ Three adjacent categories, none of which does the full ground → simulate → v
 ---
 
 *End of PBR v0.1 — companion artifacts: user-stories.md (story set), features.md (feature catalog), accuracy-methodology.md, gtm.md, architecture.md, ai-dev/ (build kit: contracts, phased instructions, manual tests). Next artifact: UX wireframes.*
+# GenAI_Crowdlens_project
