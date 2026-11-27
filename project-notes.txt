@@ -1,0 +1,6 @@
+CrowdLens - GenAI Project
+
+Developer: Dipak Nagdev
+GitHub: nagdevdipak
+
+This repository contains my CrowdLens project.
