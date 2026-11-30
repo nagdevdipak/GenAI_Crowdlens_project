@@ -1,0 +1,19 @@
+{
+  "items": [
+    {
+      "item_id": "9f2c51e07a4b8d13f6c0a2e5b7d4918c6e3f0a72b5d8c9146f2a7e03c1b59d84",
+      "author": "someuser",
+      "username": "someuser123",
+      "avatar": "https://reddit.com/avatars/user.png",
+      "profile_url": "https://reddit.com/u/someuser123",
+      "source": "reddit",
+      "url": "https://www.reddit.com/r/IndiaTech/comments/1abc2d3/nothing_phone_3_launch_price_thread/",
+      "published_at": "2026-08-11T14:23:07Z",
+      "text": "34,999 for what is basically a 2a refresh? Hard pass until reviews.",
+      "language": "en",
+      "metrics": { "score": 123, "comments": 45 },
+      "region": "in"
+    }
+  ],
+  "total": 1
+}

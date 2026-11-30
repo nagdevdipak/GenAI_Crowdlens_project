@@ -1,0 +1,27 @@
+model_list:
+  - model_name: swarm-model
+    litellm_params:
+      model: deepseek/deepseek-chat
+      api_key: os.environ/DEEPSEEK_API_KEY
+
+  - model_name: report-model
+    litellm_params:
+      model: deepseek/deepseek-reasoner
+      api_key: os.environ/DEEPSEEK_API_KEY
+
+  - model_name: embed-model
+    litellm_params:
+      # Placeholder for Phase 5+ embedding provider (e.g. OpenAI, Voyage, Ollama, etc.)
+      # DeepSeek does not provide an embeddings endpoint.
+      model: openai/text-embedding-3-small
+      api_key: os.environ/EMBED_MODEL_API_KEY
+
+litellm_settings:
+  cache: true
+  cache_params:
+    type: "redis"
+    host: "redis"
+    port: 6379
+
+general_settings:
+  master_key: ${LITELLM_MASTER_KEY}
