@@ -7,6 +7,7 @@ from app.config import Settings, get_settings
 from app.db import SessionLocal
 from app.models import User, Workspace, WorkspaceMember
 from adapters.bettafish import BettaFishAdapter
+from adapters.miroshark import MiroSharkAdapter
 
 # Fixed synthetic UUIDs for dev-mode identity (AUTH_DISABLED=true)
 DEV_USER_ID = uuid.UUID("00000000-0000-0000-0000-000000000001")
@@ -80,4 +81,13 @@ def get_bettafish_adapter(
     return BettaFishAdapter(
         token=settings.INTERNAL_SERVICE_TOKEN,
         base_url="http://bettafish:5001",
+    )
+
+
+def get_miroshark_adapter(
+    settings: Settings = Depends(get_settings),
+) -> MiroSharkAdapter:
+    return MiroSharkAdapter(
+        token=settings.INTERNAL_SERVICE_TOKEN,
+        base_url="http://miroshark:5002",
     )

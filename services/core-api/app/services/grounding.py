@@ -7,7 +7,9 @@ from sqlalchemy import select, update
 from sqlalchemy.dialects.postgresql import insert
 
 from app.db import SessionLocal
-from app.models import CollectedItem, GroundingJob, Project
+from app.models import BaselineReport, CollectedItem, GroundingJob, Project
+from app.services.citation_check import verify_report
+from app.services.llm import record_cost
 from adapters.bettafish import BettaFishAdapter
 
 logger = logging.getLogger(__name__)
@@ -139,3 +141,91 @@ async def run_grounding(
                     session.commit()
         except Exception as inner_exc:
             logger.critical("Failed to record failed status for job %s: %s", job_id, inner_exc)
+
+
+async def run_analysis(
+    job_id: uuid.UUID,
+    report_id: uuid.UUID,
+    adapter: BettaFishAdapter,
+    poll_interval: float = 2.0,
+    max_duration: float = 1800.0,
+) -> None:
+    """
+    Background poller for baseline analysis: polls adapter GET /analyze/{report_id},
+    stores summary on completion, runs citation verification, and records analysis cost
+    if usage metadata is present.
+    """
+    logger.info("Starting background analysis poller for job %s report %s", job_id, report_id)
+    elapsed = 0.0
+
+    try:
+        while elapsed < max_duration:
+            analysis_data = await adapter.get_analysis(str(report_id))
+            status_val = analysis_data.get("status")
+
+            if status_val == "done":
+                summary = analysis_data.get("summary")
+                if summary is None:
+                    summary = {}
+
+                with SessionLocal() as session:
+                    report = session.get(BaselineReport, report_id)
+                    if report:
+                        report.summary = summary
+                        session.commit()
+
+                    verified = verify_report(session, job_id, summary, report_id=report_id)
+
+                    usage = analysis_data.get("usage")
+                    if not usage and analysis_data.get("cost_usd") is not None:
+                        usage = {"cost_usd": analysis_data.get("cost_usd")}
+                    if usage:
+                        job = session.get(GroundingJob, job_id)
+                        if job:
+                            record_cost(session, job.project_id, "analysis", "report-model", usage)
+
+                logger.info(
+                    "Analysis report %s completed (verified=%s)",
+                    report_id,
+                    verified,
+                )
+                return
+
+            if status_val == "failed":
+                err = analysis_data.get("error")
+                if isinstance(err, dict):
+                    err_msg = err.get("message") or str(err)
+                else:
+                    err_msg = str(err or "Adapter analysis failed")
+                logger.warning("Analysis report %s failed: %s", report_id, err_msg)
+                with SessionLocal() as session:
+                    report = session.get(BaselineReport, report_id)
+                    if report:
+                        report.summary = {"_status": "failed", "error": err_msg}
+                        report.verified = False
+                        session.commit()
+                return
+
+            await asyncio.sleep(poll_interval)
+            elapsed += poll_interval
+
+        timeout_msg = f"Analysis report {report_id} timed out after {max_duration} seconds"
+        logger.error(timeout_msg)
+        with SessionLocal() as session:
+            report = session.get(BaselineReport, report_id)
+            if report:
+                report.summary = {"_status": "failed", "error": timeout_msg}
+                report.verified = False
+                session.commit()
+
+    except Exception as exc:
+        logger.error("Unhandled error in run_analysis for report %s: %s", report_id, exc, exc_info=True)
+        try:
+            with SessionLocal() as session:
+                report = session.get(BaselineReport, report_id)
+                if report:
+                    report.summary = {"_status": "failed", "error": str(exc)}
+                    report.verified = False
+                    session.commit()
+        except Exception as inner_exc:
+            logger.critical("Failed to record failed status for report %s: %s", report_id, inner_exc)

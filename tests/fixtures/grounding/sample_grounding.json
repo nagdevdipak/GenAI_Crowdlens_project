@@ -1,0 +1,68 @@
+{
+  "summary": {
+    "sentiment": { "positive": 0.42, "neutral": 0.28, "negative": 0.30 },
+    "themes": [
+      {
+        "label": "price concerns",
+        "item_ids": [
+          "item_01", "item_02", "item_03", "item_04", "item_05",
+          "item_06", "item_07", "item_08", "item_09", "item_10",
+          "item_11", "item_12", "item_13", "item_14", "item_15"
+        ],
+        "claim": "Buyers say ₹34,999 feels too steep without flagship camera performance.",
+        "citation_item_ids": ["item_01", "item_02"]
+      },
+      {
+        "label": "design appreciation",
+        "item_ids": ["item_16", "item_17", "item_18", "item_19", "item_20"],
+        "claim": "Users praise the distinct industrial design and Glyph interface.",
+        "citation_item_ids": ["item_16"]
+      },
+      {
+        "label": "battery and charging",
+        "item_ids": ["item_21", "item_22", "item_23", "item_24", "item_25"],
+        "claim": "Potential upgraders want reliable all-day battery life.",
+        "citation_item_ids": ["item_21"]
+      },
+      {
+        "label": "software experience",
+        "item_ids": ["item_26", "item_27", "item_28", "item_29", "item_30"],
+        "claim": "Clean OS without bloatware attracts Pixel and OnePlus switchers.",
+        "citation_item_ids": ["item_26"]
+      }
+    ],
+    "key_entities": ["Nothing Phone 3", "Pixel 9a", "Glyph"]
+  },
+  "items": [
+    { "item_id": "item_01", "source": "reddit", "url": "https://reddit.com/1", "published_at": "2026-08-11T10:00:00Z", "text": "34,999 for what is basically a 2a refresh? Hard pass until camera reviews land.", "language": "en", "metrics": { "score": 120 }, "region": "in" },
+    { "item_id": "item_02", "source": "reddit", "url": "https://reddit.com/2", "published_at": "2026-08-11T10:05:00Z", "text": "At 30k this would be a no-brainer, at 35k it competes with discounted flagships.", "language": "en", "metrics": { "score": 95 }, "region": "in" },
+    { "item_id": "item_03", "source": "reddit", "url": "https://reddit.com/3", "published_at": "2026-08-11T10:10:00Z", "text": "Price creep every generation is making Nothing harder to recommend.", "language": "en", "metrics": { "score": 80 }, "region": "in" },
+    { "item_id": "item_04", "source": "youtube", "url": "https://youtube.com/4", "published_at": "2026-08-11T10:15:00Z", "text": "Waiting for festive sale price drops before buying.", "language": "en", "metrics": { "score": 70 }, "region": "in" },
+    { "item_id": "item_05", "source": "reddit", "url": "https://reddit.com/5", "published_at": "2026-08-11T10:20:00Z", "text": "The launch price needs bank discounts to make sense.", "language": "en", "metrics": { "score": 65 }, "region": "in" },
+    { "item_id": "item_06", "source": "reddit", "url": "https://reddit.com/6", "published_at": "2026-08-11T10:25:00Z", "text": "Too expensive for a mid-range chipset.", "language": "en", "metrics": { "score": 60 }, "region": "in" },
+    { "item_id": "item_07", "source": "reddit", "url": "https://reddit.com/7", "published_at": "2026-08-11T10:30:00Z", "text": "Camera hardware does not justify 35k.", "language": "en", "metrics": { "score": 55 }, "region": "in" },
+    { "item_id": "item_08", "source": "youtube", "url": "https://youtube.com/8", "published_at": "2026-08-11T10:35:00Z", "text": "Budget buyers are sticking to 2a Plus.", "language": "en", "metrics": { "score": 50 }, "region": "in" },
+    { "item_id": "item_09", "source": "reddit", "url": "https://reddit.com/9", "published_at": "2026-08-11T10:40:00Z", "text": "Price to spec ratio looks weak on paper.", "language": "en", "metrics": { "score": 45 }, "region": "in" },
+    { "item_id": "item_10", "source": "reddit", "url": "https://reddit.com/10", "published_at": "2026-08-11T10:45:00Z", "text": "Not paying 35k without a telephoto lens.", "language": "en", "metrics": { "score": 40 }, "region": "in" },
+    { "item_id": "item_11", "source": "reddit", "url": "https://reddit.com/11", "published_at": "2026-08-11T10:50:00Z", "text": "Students cannot stretch to 35k easily.", "language": "en", "metrics": { "score": 38 }, "region": "in" },
+    { "item_id": "item_12", "source": "youtube", "url": "https://youtube.com/12", "published_at": "2026-08-11T10:55:00Z", "text": "Needs aggressive launch pricing in India.", "language": "en", "metrics": { "score": 35 }, "region": "in" },
+    { "item_id": "item_13", "source": "reddit", "url": "https://reddit.com/13", "published_at": "2026-08-11T11:00:00Z", "text": "Overpriced compared to Pixel 9a deals.", "language": "en", "metrics": { "score": 32 }, "region": "in" },
+    { "item_id": "item_14", "source": "reddit", "url": "https://reddit.com/14", "published_at": "2026-08-11T11:05:00Z", "text": "30k sweet spot would sell out fast.", "language": "en", "metrics": { "score": 30 }, "region": "in" },
+    { "item_id": "item_15", "source": "reddit", "url": "https://reddit.com/15", "published_at": "2026-08-11T11:10:00Z", "text": "High launch price hurts word of mouth.", "language": "en", "metrics": { "score": 28 }, "region": "in" },
+    { "item_id": "item_16", "source": "reddit", "url": "https://reddit.com/16", "published_at": "2026-08-11T11:15:00Z", "text": "Glyph lights and transparent back still look genuinely distinct.", "language": "en", "metrics": { "score": 90 }, "region": "in" },
+    { "item_id": "item_17", "source": "youtube", "url": "https://youtube.com/17", "published_at": "2026-08-11T11:20:00Z", "text": "Best industrial design in this segment.", "language": "en", "metrics": { "score": 52 }, "region": "in" },
+    { "item_id": "item_18", "source": "reddit", "url": "https://reddit.com/18", "published_at": "2026-08-11T11:25:00Z", "text": "Finally a phone that does not look like every glass slab.", "language": "en", "metrics": { "score": 44 }, "region": "in" },
+    { "item_id": "item_19", "source": "reddit", "url": "https://reddit.com/19", "published_at": "2026-08-11T11:30:00Z", "text": "Build quality and haptics look great in hands-on clips.", "language": "en", "metrics": { "score": 36 }, "region": "in" },
+    { "item_id": "item_20", "source": "youtube", "url": "https://youtube.com/20", "published_at": "2026-08-11T11:35:00Z", "text": "Design enthusiasts will buy it regardless of minor spec gaps.", "language": "en", "metrics": { "score": 25 }, "region": "in" },
+    { "item_id": "item_21", "source": "reddit", "url": "https://reddit.com/21", "published_at": "2026-08-11T11:40:00Z", "text": "Need at least 7 hours screen-on time on 5G.", "language": "en", "metrics": { "score": 48 }, "region": "in" },
+    { "item_id": "item_22", "source": "reddit", "url": "https://reddit.com/22", "published_at": "2026-08-11T11:45:00Z", "text": "Charging speed matters if there is no charger in the box.", "language": "en", "metrics": { "score": 42 }, "region": "in" },
+    { "item_id": "item_23", "source": "youtube", "url": "https://youtube.com/23", "published_at": "2026-08-11T11:50:00Z", "text": "5000mAh battery is the bare minimum now.", "language": "en", "metrics": { "score": 33 }, "region": "in" },
+    { "item_id": "item_24", "source": "reddit", "url": "https://reddit.com/24", "published_at": "2026-08-11T11:55:00Z", "text": "Battery drain on standby was an issue on older models.", "language": "en", "metrics": { "score": 22 }, "region": "in" },
+    { "item_id": "item_25", "source": "reddit", "url": "https://reddit.com/25", "published_at": "2026-08-11T12:00:00Z", "text": "Good battery optimization beats raw benchmark scores.", "language": "en", "metrics": { "score": 19 }, "region": "in" },
+    { "item_id": "item_26", "source": "reddit", "url": "https://reddit.com/26", "published_at": "2026-08-11T12:05:00Z", "text": "Nothing OS is clean with zero bloatware ads.", "language": "en", "metrics": { "score": 66 }, "region": "in" },
+    { "item_id": "item_27", "source": "youtube", "url": "https://youtube.com/27", "published_at": "2026-08-11T12:10:00Z", "text": "Smooth animations and consistent software updates win me over.", "language": "en", "metrics": { "score": 41 }, "region": "in" },
+    { "item_id": "item_28", "source": "reddit", "url": "https://reddit.com/28", "published_at": "2026-08-11T12:15:00Z", "text": "Switching from bloatware-heavy UI just for Nothing OS.", "language": "en", "metrics": { "score": 29 }, "region": "in" },
+    { "item_id": "item_29", "source": "reddit", "url": "https://reddit.com/29", "published_at": "2026-08-11T12:20:00Z", "text": "OS polish is their strongest differentiator.", "language": "en", "metrics": { "score": 21 }, "region": "in" },
+    { "item_id": "item_30", "source": "youtube", "url": "https://youtube.com/30", "published_at": "2026-08-11T12:25:00Z", "text": "Minimal widgets and clean launcher feel refreshing.", "language": "en", "metrics": { "score": 15 }, "region": "in" }
+  ]
+}

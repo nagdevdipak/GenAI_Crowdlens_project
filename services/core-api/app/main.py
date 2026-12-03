@@ -1,12 +1,22 @@
-from fastapi import FastAPI, Request, Response, status
+from fastapi import FastAPI, HTTPException, Request, Response, status
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
 from app.db import probe_db
 from app.litellm import probe_litellm
-from app.routers import grounding, projects, workspaces
+from app.routers import costs, grounding, personas, projects, reports, workspaces
 
 app = FastAPI(title="crowdlens-core-api")
+
+
+@app.exception_handler(HTTPException)
+async def http_exception_handler(request: Request, exc: HTTPException):
+    if isinstance(exc.detail, dict) and "error" in exc.detail:
+        return JSONResponse(status_code=exc.status_code, content=exc.detail)
+    return JSONResponse(
+        status_code=exc.status_code,
+        content={"error": {"code": "INTERNAL", "message": str(exc.detail)}},
+    )
 
 
 @app.exception_handler(RequestValidationError)
@@ -24,6 +34,9 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
 app.include_router(workspaces.router)
 app.include_router(projects.router)
 app.include_router(grounding.router)
+app.include_router(reports.router)
+app.include_router(costs.router)
+app.include_router(personas.router)
 
 
 @app.get("/health")

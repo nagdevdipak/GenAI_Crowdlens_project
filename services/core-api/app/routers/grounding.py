@@ -5,9 +5,9 @@ from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from app.deps import get_bettafish_adapter, get_current_user, get_db
-from app.models import CollectedItem, GroundingJob, Project, User
-from app.services.grounding import run_grounding
-from adapters.bettafish import BettaFishAdapter
+from app.models import BaselineReport, CollectedItem, GroundingJob, Project, User
+from app.services.grounding import run_analysis, run_grounding
+from adapters.bettafish import AdapterError, BettaFishAdapter
 
 router = APIRouter(prefix="/api/v1", tags=["grounding"])
 
@@ -161,3 +161,69 @@ def get_grounding_items(
         ],
         "total": total,
     }
+
+
+@router.post("/grounding/{job_id}/analyze", status_code=status.HTTP_202_ACCEPTED)
+async def analyze_grounding(
+    job_id: uuid.UUID,
+    background_tasks: BackgroundTasks,
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+    adapter: BettaFishAdapter = Depends(get_bettafish_adapter),
+):
+    job = db.get(GroundingJob, job_id)
+    if not job:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail={"error": {"code": "NOT_FOUND", "message": f"Job {job_id} not found"}},
+        )
+
+    if job.status != "done":
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail={"error": {"code": "CONFLICT", "message": f"grounding job is {job.status}"}},
+        )
+
+    existing_reports = (
+        db.query(BaselineReport).filter(BaselineReport.job_id == job_id).all()
+    )
+    for existing in existing_reports:
+        if isinstance(existing.summary, dict) and existing.summary.get("_status") == "running":
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail={
+                    "error": {
+                        "code": "CONFLICT",
+                        "message": f"analysis {existing.id} already running",
+                    }
+                },
+            )
+
+    try:
+        res = await adapter.start_analyze(str(job_id))
+    except AdapterError as exc:
+        http_status = status.HTTP_502_BAD_GATEWAY
+        api_code = "INTERNAL"
+        if exc.code == "NOT_FOUND":
+            http_status = status.HTTP_404_NOT_FOUND
+            api_code = "NOT_FOUND"
+        elif exc.code == "INVALID_INPUT":
+            http_status = status.HTTP_400_BAD_REQUEST
+            api_code = "VALIDATION"
+        raise HTTPException(
+            status_code=http_status,
+            detail={"error": {"code": api_code, "message": exc.message}},
+        ) from exc
+
+    report_id = uuid.UUID(str(res["report_id"]))
+    report = BaselineReport(
+        id=report_id,
+        job_id=job_id,
+        summary={"_status": "running"},
+        verified=False,
+    )
+    db.add(report)
+    db.commit()
+
+    background_tasks.add_task(run_analysis, job_id, report_id, adapter)
+    return {"report_id": str(report_id)}
