@@ -4,7 +4,7 @@ from fastapi.responses import JSONResponse
 
 from app.db import probe_db
 from app.litellm import probe_litellm
-from app.routers import costs, grounding, personas, projects, reports, workspaces
+from app.routers import costs, grounding, personas, projects, reports, simulations, workspaces
 
 app = FastAPI(title="crowdlens-core-api")
 
@@ -37,6 +37,7 @@ app.include_router(grounding.router)
 app.include_router(reports.router)
 app.include_router(costs.router)
 app.include_router(personas.router)
+app.include_router(simulations.router)
 
 
 @app.get("/health")

@@ -3,10 +3,11 @@ import uuid
 from typing import List, Optional
 from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.deps import get_current_user, get_db
-from app.models import Project, User, Workspace
+from app.models import Project, User, Verdict, Workspace
 
 router = APIRouter(prefix="/api/v1", tags=["projects"])
 
@@ -122,4 +123,51 @@ def get_project(
         "status_history": [],
         "created_by": str(project.created_by) if project.created_by else None,
         "created_at": project.created_at.isoformat(),
+    }
+
+
+@router.get("/projects/{id}/verdict", status_code=status.HTTP_200_OK)
+def get_project_verdict(
+    id: uuid.UUID,
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+):
+    project = db.get(Project, id)
+    if not project:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail={"error": {"code": "NOT_FOUND", "message": "project not found"}},
+        )
+
+    verdict = (
+        db.execute(
+            select(Verdict)
+            .where(Verdict.project_id == id)
+            .order_by(Verdict.created_at.desc())
+        )
+        .scalars()
+        .first()
+    )
+    if not verdict:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail={"error": {"code": "NOT_FOUND", "message": "no verdict yet for this project"}},
+        )
+
+    return {
+        "id": str(verdict.id),
+        "project_id": str(verdict.project_id),
+        "simulation_id": str(verdict.simulation_id),
+        "outcome": verdict.outcome,
+        "agreement_score": (
+            round(float(verdict.agreement_score), 3)
+            if verdict.agreement_score is not None
+            else None
+        ),
+        "confidence": verdict.confidence,
+        "ranked_variants": verdict.ranked_variants,
+        "objections": verdict.objections,
+        "risk_flags": verdict.risk_flags,
+        "report_markdown": verdict.report_markdown,
+        "created_at": verdict.created_at.isoformat(),
     }

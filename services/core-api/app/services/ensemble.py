@@ -366,8 +366,11 @@ async def run_ensemble(
                         agreements[vid] = compute_agreement(v_results)
 
                     if agreements and all(ag >= 0.8 for ag in agreements.values()):
+                        from app.services.verdict import build_verdict
+
                         overall = min(agreements.values())
                         finalize(simulation_id, "verdict", overall, session=session)
+                        await build_verdict(session, simulation_id)
                         logger.info(
                             "Simulation %s converged with agreement %.3f",
                             simulation_id,
@@ -395,8 +398,11 @@ async def run_ensemble(
                         for idx, v_list in sorted(by_idx.items()):
                             await _launch_slot_runs(session, sim, adapter, v_list, idx)
                     else:
+                        from app.services.verdict import build_verdict
+
                         overall = min(agreements.values()) if agreements else 0.0
                         finalize(simulation_id, "no_consensus", overall, session=session)
+                        await build_verdict(session, simulation_id)
                         logger.info(
                             "Simulation %s reached 7 runs without consensus (agreement %.3f)",
                             simulation_id,
